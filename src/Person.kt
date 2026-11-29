@@ -78,4 +78,31 @@ fun main() {
         .map { it.name }
         .find { it.startsWith("J")}
     println(result3)
+
+
+    // nullable
+    val nullablePerson: Person? =
+        if (System.currentTimeMillis() % 2 == 0L) Person("Even", 22, true)
+        else null
+
+    if (nullablePerson != null) {
+        println(nullablePerson.age)
+    }
+    // 컴파일 에러 발생 (nullable이므로)
+//    println(nullablePerson.age)
+
+    // null이면 null 반환
+    println(nullablePerson?.age)
+
+    // null이면 디폴트(0)
+    println(nullablePerson?.age ?: 0)
+
+    // null이면 NPE 발생
+//    println(nullablePerson!!.age)
+
+    val notNullPerson: Person = nullablePerson ?: Person(
+        "DefaultPerson", 0, false
+    )
+
+    println(notNullPerson.age)
 }
