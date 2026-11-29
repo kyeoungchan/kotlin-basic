@@ -31,18 +31,31 @@ class Child(
 
 class Account {
     var balance: Long = 0
+/*
         set(value) {
             if (value < 0 ) throw IllegalArgumentException("Balance can't be negative")
             field = value
         }
+*/
+        private set
 
     var accountName: String = ""
-        get() = "계좌이름:$field"
+        get() = "계좌이름: $field"
+
+    fun increateBalance(value: Int) {
+        this.balance += value
+    }
+
+    fun decreaseBalance(value: Int) {
+        this.balance -= value
+    }
 }
 
 fun main() {
     val account = Account()
-    account.balance = 100
+    // balance에 private set으로 설정하면 setter 사용 불가능
+//    account.balance = 100
+    account.increateBalance(100)
     account.accountName = "급여계좌"
 
     // balance: 100, name: 계좌이름:급여계좌
